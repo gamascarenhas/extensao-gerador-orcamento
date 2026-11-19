@@ -109,14 +109,9 @@ class PDFGenerator {
       margin: [0, 0, 0, 10],
     };
 
-    const tableHeader = [
-      { text: "Imagem",      bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 },
-      { text: "Produto",     bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 },
-      { text: "Código",      bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 },
-      { text: "Qtd.",        bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 },
-      { text: "Preço Unit.", bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 },
-      { text: "Preço Total", bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 },
-    ];
+    const tableHeader = ["Imagem", "Produto", "Código", "Qtd.", "Preço Unit.", "Preço Total"].map((text) => (
+      { text, bold: true, color: this.COLOR_WHITE, fillColor: this.COLOR_PRIMARY, alignment: "center", fontSize: 9 }
+    ));
 
     const productRows = products.map((product, idx) => {
       const bg = idx % 2 === 0 ? "#ffffff" : "#f0f8fb";

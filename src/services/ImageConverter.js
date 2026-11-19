@@ -19,6 +19,8 @@ class ImageConverter {
         return canvas.toDataURL("image/jpeg", 0.8);
       } catch (err) {
         console.warn(`[ImageConverter] tentativa ${i + 1} falhou para ${url}:`, err);
+        // falha de rede curta ou 503 costuma passar em meio segundo
+        if (i < tries - 1) await new Promise((r) => setTimeout(r, 500 * (i + 1)));
       }
     }
     return url;

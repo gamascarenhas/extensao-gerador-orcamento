@@ -1,0 +1,65 @@
+/* janelas de aviso/confirmação (Dialog.js); prefixo ib- evita conflito com o CSS do site */
+.ib-dialog {
+  /* centro da tela sempre: o "* { margin: 0 }" das páginas (e o CSS do site) tirava a centralização */
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: calc(100vh - 32px);
+  overflow: auto;
+  border: none;
+  border-radius: 12px;
+  padding: 20px;
+  width: min(420px, calc(100vw - 32px));
+  background: #fff;
+  color: #333;
+  font-family: "Inter", system-ui, sans-serif;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.ib-dialog::backdrop {
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.ib-dialog p {
+  margin: 0 0 16px;
+  font-size: 14px;
+  line-height: 1.5;
+  white-space: pre-line; /* respeita as quebras de linha da mensagem */
+}
+
+.ib-dialog-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ib-dialog button {
+  border: none;
+  border-radius: 8px;
+  padding: 9px 18px;
+  background: #e3e8ec;
+  color: #066e94;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ib-dialog button:hover {
+  background: #d6dde2;
+}
+
+.ib-dialog button.ib-primary {
+  background: #066e94;
+  color: #fff;
+}
+
+.ib-dialog button.ib-primary:hover {
+  background: #055a79;
+}
+
+.ib-dialog button:focus-visible {
+  outline: 2px solid #066e94;
+  outline-offset: 2px;
+}

@@ -20,8 +20,19 @@
 
   btn.addEventListener("click", async (e) => {
     e.preventDefault();
-    const opened = await chrome.runtime.sendMessage("abrirPopup").catch(() => false);
-    if (!opened) alert("Clique no ícone da extensão Orçamento Imperial Brindes na barra do Chrome para gerar o orçamento.");
+
+    let opened;
+    try {
+      opened = await chrome.runtime.sendMessage("abrirPopup");
+    } catch {
+      // a extensão foi recarregada/atualizada e este script ficou desconectado dela
+      // (sendMessage lança erro na hora): recarregar a página carrega o script novo
+      await Dialog.alert("A extensão foi atualizada. A página será recarregada; depois clique de novo em Gerar orçamento.");
+      location.reload();
+      return;
+    }
+
+    if (!opened) Dialog.alert("Clique no ícone da extensão Orçamento Imperial Brindes na barra do Chrome para gerar o orçamento.");
   });
 
   finalizar.before(btn);

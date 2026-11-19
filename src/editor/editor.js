@@ -8,7 +8,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const quoteId = currentQuoteId;
 
     if (!quoteId) {
-      alert("Nenhum orçamento para editar!");
+      await Dialog.alert("Nenhum orçamento para editar!");
       window.close();
       return;
     }
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const edited = stored[`edited_${quoteId}`];
 
     if (!raw?.quoteProducts?.length) {
-      alert("Nenhum orçamento para editar!");
+      await Dialog.alert("Nenhum orçamento para editar!");
       window.close();
       return;
     }
@@ -43,7 +43,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     document.getElementById("btnAddAcrescimo").addEventListener("click", addExtra);
   } catch (err) {
     console.error("[editor] Load error:", err);
-    alert("Erro ao carregar dados: " + err.message);
+    Dialog.alert("Erro ao carregar dados: " + err.message);
   }
 });
 
@@ -77,7 +77,8 @@ function renderProducts() {
 
     const qty        = extractNumber(product.quantidade);
     const unitPrice  = Product.parsePrice(product.precoUnitario);
-    const total      = qty * unitPrice;
+    // o total do site pode não ser qtd × unitário (arredondamento, taxa); o PDF usa precoTotal
+    const total      = Product.parsePrice(product.precoTotal);
     const isExtra    = product.isAcrescimo === true;
 
     if (isExtra) {
@@ -129,18 +130,20 @@ function syncExtra(e) {
   products[index].quantidade    = tr.querySelector(".input-quantidade")?.value || "";
   products[index].precoUnitario = tr.querySelector(".input-preco")?.value     || "";
   products[index].precoTotal    = tr.querySelector(".input-total")?.value     || "";
+  calcGrandTotal();
 }
 
 function recalcTotal(e) {
   const index = e.target.dataset.index;
   const tr    = document.querySelector(`tr[data-index="${index}"]`);
-  const qty   = parseInt(tr.querySelector(".input-quantidade").value) || 0;
+  const qty   = extractNumber(tr.querySelector(".input-quantidade").value);
   const price = Product.parsePrice(tr.querySelector(".input-preco").value);
   const total = qty * price;
 
-  // acréscimo sem preço unitário: mantém o total digitado à mão
-  if (products[index].isAcrescimo && price === 0) {
-    products[index].quantidade = qty;
+  // mantém o total digitado à mão
+  if (products[index].isAcrescimo && (price === 0 || qty === 0)) {
+    products[index].quantidade    = qty;
+    products[index].precoUnitario = price ? formatCurrency(price) : "";
     calcGrandTotal();
     return;
   }
@@ -159,31 +162,20 @@ function recalcTotal(e) {
 }
 
 function calcGrandTotal() {
-  let total = 0;
-
-  document.querySelectorAll("tr[data-index]").forEach((tr) => {
-    const index = tr.dataset.index;
-    if (products[index].isAcrescimo) {
-      total += Product.parsePrice(tr.querySelector(".input-total")?.value || "0");
-    } else {
-      const qty   = parseInt(tr.querySelector(".input-quantidade").value) || 0;
-      const price = Product.parsePrice(tr.querySelector(".input-preco").value);
-      total += qty * price;
-    }
-  });
-
+  // mesma regra de Quote.calcTotal, que monta o total do PDF
+  const total = products.reduce((sum, p) => sum + Product.parsePrice(p.precoTotal), 0);
   document.getElementById("valorTotal").textContent = formatCurrency(total);
 }
 
-function deleteProduct(e) {
+async function deleteProduct(e) {
   const index = parseInt(e.target.dataset.index);
 
   if (products.length === 1) {
-    alert("Não é possível excluir o último produto!");
+    Dialog.alert("Não é possível excluir o último produto!");
     return;
   }
 
-  if (confirm(`Deseja realmente excluir o produto "${products[index].nome || "este item"}"?`)) {
+  if (await Dialog.confirm(`Deseja realmente excluir o produto "${products[index].nome || "este item"}"?`, "Excluir")) {
     products.splice(index, 1);
     renderProducts();
   }
@@ -195,25 +187,25 @@ async function saveChanges() {
     const productionTime = document.getElementById("prazoProducao").value.trim();
 
     if (!paymentMethod || !productionTime) {
-      alert("Preencha todos os campos obrigatórios!");
+      Dialog.alert("Preencha todos os campos obrigatórios!");
       return;
     }
 
     for (let i = 0; i < products.length; i++) {
       if (!products[i].isAcrescimo) {
         if (!extractNumber(products[i].quantidade) || !Product.parsePrice(products[i].precoUnitario)) {
-          alert(`Preencha quantidade e preço do produto na linha ${i + 1}`);
+          Dialog.alert(`Preencha quantidade e preço do produto na linha ${i + 1}`);
           return;
         }
         continue;
       }
 
       if (!products[i].nome?.trim()) {
-        alert(`Preencha o nome do acréscimo na linha ${i + 1}`);
+        Dialog.alert(`Preencha o nome do acréscimo na linha ${i + 1}`);
         return;
       }
       if (!products[i].precoTotal || Product.parsePrice(products[i].precoTotal) === 0) {
-        alert(`Preencha o valor total do acréscimo na linha ${i + 1}`);
+        Dialog.alert(`Preencha o valor total do acréscimo na linha ${i + 1}`);
         return;
       }
 
@@ -226,11 +218,10 @@ async function saveChanges() {
       [`edited_${currentQuoteId}`]: { paymentMethod, productionTime, products: [...products] },
     });
 
-    alert("Alterações salvas com sucesso!");
     window.location.href = previewUrl();
   } catch (err) {
     console.error("[editor] Save error:", err);
-    alert("Erro ao salvar alterações: " + err.message);
+    Dialog.alert("Erro ao salvar alterações: " + err.message);
   }
 }
 

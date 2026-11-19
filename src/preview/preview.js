@@ -8,7 +8,7 @@ const currentQuoteId = new URLSearchParams(location.search).get("id");
 document.addEventListener("DOMContentLoaded", async () => {
   try {
     if (!currentQuoteId) {
-      alert("Nenhum orçamento encontrado!");
+      await Dialog.alert("Nenhum orçamento encontrado!");
       window.close();
       return;
     }
@@ -18,7 +18,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const edited = stored[`edited_${currentQuoteId}`];
 
     if (!raw?.quoteProducts?.length) {
-      alert("Dados incompletos!");
+      await Dialog.alert("Dados incompletos!");
       window.close();
       return;
     }
@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   } catch (err) {
     console.error("[preview] Load error:", err);
     document.getElementById("status").textContent = "Erro ao gerar a prévia.";
-    alert("Erro ao carregar orçamento: " + err.message);
+    Dialog.alert("Erro ao carregar orçamento: " + err.message);
   }
 });
 
@@ -76,25 +76,29 @@ async function renderPages(buffer) {
   }
 }
 
-document.getElementById("btnGerarPdf").addEventListener("click", () => {
+document.getElementById("btnGerarPdf").addEventListener("click", async () => {
   try {
-    if (!built) { alert("A prévia ainda está sendo gerada, aguarde."); return; }
+    if (!built) { Dialog.alert("A prévia ainda está sendo gerada, aguarde."); return; }
 
     // nenhum produto pode sair sem imagem no PDF sem a pessoa saber
     const missing = currentQuote.products.filter((p) => !p.image?.startsWith("data:")).map((p) => `- ${p.name}`);
-    if (missing.length && !confirm(`Estes produtos vão sair SEM imagem no PDF:\n${missing.join("\n")}\n\nGerar mesmo assim?`)) return;
+    if (missing.length && !(await Dialog.confirm(
+      `Estes produtos vão sair SEM imagem no PDF:\n${missing.join("\n")}\n\nGerar mesmo assim?`, "Gerar mesmo assim",
+    ))) return;
 
-    // Baixa direto e a aba continua aberta para ajustar e gerar de novo.
     // Os dados não são apagados aqui: o popup limpa orçamentos com mais de 1 dia.
-    built.pdf.download(built.filename);
+    await new Promise((resolve) => built.pdf.download(built.filename, resolve));
+
+    // quem quiser ajustar e gerar de novo continua na página
+    if (await Dialog.confirm("PDF baixado. Deseja fechar esta página?", "Fechar página", "Continuar aqui")) window.close();
   } catch (err) {
     console.error("[preview] PDF error:", err);
-    alert("Erro ao gerar PDF: " + err.message);
+    Dialog.alert("Erro ao gerar PDF: " + err.message);
   }
 });
 
 // o editor lê o orçamento direto do storage (data_ e edited_), pelo id
 document.getElementById("btnEditar").addEventListener("click", () => {
-  if (!currentQuote) { alert("Orçamento não carregado!"); return; }
+  if (!currentQuote) { Dialog.alert("Orçamento não carregado!"); return; }
   window.location.href = chrome.runtime.getURL(`src/editor/editor.html?id=${currentQuoteId}`);
 });

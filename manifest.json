@@ -12,7 +12,8 @@
     {
       "matches": ["https://imperialbrindes.com.br/*", "https://*.imperialbrindes.com.br/*"],
       "include_globs": ["*route=checkout/cart*"],
-      "js": ["src/content/cart-button.js"]
+      "css": ["src/ui/dialog.css"],
+      "js": ["src/ui/Dialog.js", "src/content/cart-button.js"]
     }
   ],
   "action": {

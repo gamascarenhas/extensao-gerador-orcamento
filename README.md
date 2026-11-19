@@ -39,6 +39,7 @@ ExtensionImperialBrindes/
     ├── content/        → botão "Gerar orçamento" na página do carrinho
     ├── models/
     ├── services/
+    ├── ui/             → janelas de aviso/confirmação (Dialog.js)
     ├── popup/          → interface de coleta de dados
     ├── preview/        → prévia em folhas A4 e download do PDF
     └── editor/         → edição do orçamento

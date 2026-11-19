@@ -7,7 +7,7 @@ Config.load()
     companies.forEach((c, i) => add("valorRazaoSocial", i, c.label));
     config.attendants.forEach((a) => add("atendente", a.fullName, a.label));
   })
-  .catch((err) => alert(err.message));
+  .catch((err) => Dialog.alert(err.message));
 
 document.getElementById("gerarOrcamento").addEventListener("click", async (e) => {
   e.preventDefault();
@@ -16,7 +16,7 @@ document.getElementById("gerarOrcamento").addEventListener("click", async (e) =>
   const attendant    = document.getElementById("atendente").value;
 
   if (companyIndex === "" || !attendant) {
-    alert("Preencha os campos obrigatórios!");
+    Dialog.alert("Preencha os campos obrigatórios!");
     return;
   }
 
@@ -64,9 +64,10 @@ document.getElementById("gerarOrcamento").addEventListener("click", async (e) =>
         const products = await Promise.all(rows.map(async (row) => {
           const imgEl  = row.querySelector("td img");
           const nameEl = row.querySelector("td:nth-child(2) a");
-          if (!imgEl || !nameEl) return null;
+          if (!nameEl) return null;
 
-          const image = await toDataUrl(imgEl);
+          // produto sem foto no site não tem <img>; o preview avisa
+          const image = imgEl ? await toDataUrl(imgEl) : null;
 
           return {
             imagem:        image,
@@ -86,7 +87,7 @@ document.getElementById("gerarOrcamento").addEventListener("click", async (e) =>
     const products = result[0].result;
 
     if (!products?.length) {
-      alert("Nenhum produto encontrado no carrinho!");
+      Dialog.alert("Nenhum produto encontrado no carrinho!");
       return;
     }
 
@@ -97,6 +98,7 @@ document.getElementById("gerarOrcamento").addEventListener("click", async (e) =>
     const ONE_DAY_MS = 24 * 60 * 60 * 1000;
     const all   = await chrome.storage.local.get(null);
     const stale = Object.keys(all).filter((key) => {
+      // toEdit_ e currentQuote: chaves da versão antiga
       const createdAt = /^(?:data|edited|toEdit)_quote_(\d+)_/.exec(key)?.[1];
       return key === "currentQuote" || (createdAt && Date.now() - Number(createdAt) > ONE_DAY_MS);
     });
@@ -109,6 +111,6 @@ document.getElementById("gerarOrcamento").addEventListener("click", async (e) =>
     chrome.tabs.create({ url: chrome.runtime.getURL(`src/preview/preview.html?id=${quoteId}`) });
   } catch (err) {
     console.error("[popup] Error collecting products:", err);
-    alert("Erro ao coletar produtos: " + err.message);
+    Dialog.alert("Erro ao coletar produtos: " + err.message);
   }
 });
