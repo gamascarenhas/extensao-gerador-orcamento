@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Proposta de Aquisição de Brindes - Imperial Brindes</title>
+    <link rel="stylesheet" href="preview.css" />
+  </head>
+  <body>
+    <div class="action">
+      <span id="status">Gerando prévia…</span>
+      <button id="btnEditar">Editar</button>
+      <button id="btnGerarPdf">Gerar PDF</button>
+    </div>
+
+    <!-- prévia real: as páginas do mesmo PDF que será baixado, uma folha A4 por canvas -->
+    <main id="pdfPreview" aria-label="Prévia do orçamento em PDF"></main>
+
+    <script src="../../lib/pdf.min.js"></script>
+    <script src="../../lib/pdfmake.min.js"></script>
+    <script src="../../lib/vfs_fonts.js"></script>
+
+    <script src="../models/Client.js"></script>
+    <script src="../models/Company.js"></script>
+    <script src="../models/Product.js"></script>
+    <script src="../models/Quote.js"></script>
+    <script src="../services/ImageConverter.js"></script>
+    <script src="../services/PDFGenerator.js"></script>
+
+    <script src="preview.js"></script>
+  </body>
+</html>

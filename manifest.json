@@ -1,0 +1,25 @@
+{
+  "name": "Orçamento Imperial Brindes",
+  "description": "Automatiza a criação de orçamentos a partir do carrinho da Imperial Brindes, eliminando etapas manuais, reduzindo erros e acelerando o atendimento ao cliente.",
+  "version": "2.0",
+  "manifest_version": 3,
+  "permissions": ["activeTab", "scripting", "storage", "unlimitedStorage"],
+  "host_permissions": ["https://imperialbrindes.com.br/*", "https://*.imperialbrindes.com.br/*"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://imperialbrindes.com.br/*", "https://*.imperialbrindes.com.br/*"],
+      "include_globs": ["*route=checkout/cart*"],
+      "js": ["src/content/cart-button.js"]
+    }
+  ],
+  "action": {
+    "default_popup": "src/popup/popup.html",
+    "default_icon": "assets/icons/icon-logo.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}

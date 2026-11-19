@@ -1,0 +1,72 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: #e6e9ec; /* cinza que separa a folha branca do fundo */
+  color: #333;
+  padding: 20px;
+}
+
+/* BARRA DE AÇÕES: mesma largura da folha, como no editor */
+.action {
+  max-width: 794px;
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+#status {
+  margin-right: auto;
+  color: #666;
+  font-size: 14px;
+}
+
+.action button {
+  padding: 10px 24px;
+  border: none;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+#btnGerarPdf {
+  background: #066e94;
+  color: #fff;
+}
+
+#btnGerarPdf:hover {
+  background: #055a79;
+}
+
+#btnEditar {
+  background: #f3f5f7;
+  color: #066e94;
+}
+
+#btnEditar:hover {
+  background: #fff;
+}
+
+/* contorno só na navegação por teclado, não no clique */
+.action button:focus-visible {
+  outline: 2px solid #066e94;
+  outline-offset: 2px;
+}
+
+/* PRÉVIA: cada página do PDF é uma folha A4 (794px = 210mm a 96dpi) */
+#pdfPreview canvas {
+  display: block;
+  max-width: 100%; /* largura exata vem do JS; só encolhe em tela estreita */
+  height: auto;
+  margin: 0 auto 20px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}

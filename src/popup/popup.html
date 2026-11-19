@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Orçamentos Imperial Brindes</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <h1>Gerar orçamento</h1>
+    <form>
+      <select id="valorRazaoSocial" class="input select" required>
+        <option value="">Selecione a Razão Social *</option>
+        <!-- opções vêm do config.json -->
+      </select>
+
+      <select id="atendente" class="input select" required>
+        <option value="">Selecione o atendente *</option>
+        <!-- opções vêm do config.json -->
+      </select>
+
+      <input type="text" id="nomeCliente" class="input" placeholder="Nome do cliente (opcional)" />
+      <input type="text" id="nomeEmpresa" class="input" placeholder="Nome da empresa (opcional)" />
+      <input type="text" id="cnpjCliente" class="input" placeholder="CNPJ da empresa (opcional)" />
+      <button id="gerarOrcamento" class="btn">Gerar Orçamento</button>
+    </form>
+    <script src="../services/Config.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

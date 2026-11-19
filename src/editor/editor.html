@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Editar Orçamento</title>
+    <link rel="stylesheet" href="editor.css" />
+  </head>
+  <body>
+    <div class="action">
+      <button id="btnAddAcrescimo">Adicionar Acréscimo</button>
+    </div>
+    <div class="container">
+      <h1>Editar Orçamento</h1>
+
+      <div class="section">
+        <h2>Produtos</h2>
+        <div>
+          <table id="tabelaProdutos">
+            <thead>
+              <tr>
+                <th>Imagem</th>
+                <th>Produto</th>
+                <th>Código</th>
+                <th>Quantidade</th>
+                <th>Preço Unit.</th>
+                <th>Preço Total</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <div class="total-container">
+          <p>Valor Total: <span id="valorTotal">R$ 0,00</span></p>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Informações Gerais</h2>
+        <div class="field">
+          <label for="formaPagamento">Forma de Pagamento:</label>
+          <textarea id="formaPagamento" rows="3" placeholder="Digite a forma de pagamento..."></textarea>
+        </div>
+        <div class="field">
+          <label for="prazoProducao">Prazo de Produção / Entrega:</label>
+          <textarea id="prazoProducao" rows="3" placeholder="Digite o prazo de produção/entrega..."></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="btnSalvar"   class="btn btn-primary">Salvar Alterações</button>
+        <button id="btnCancelar" class="btn btn-secondary">Cancelar</button>
+      </div>
+    </div>
+
+    <script src="../models/Product.js"></script>
+    <script src="../services/PDFGenerator.js"></script>
+
+    <script src="editor.js"></script>
+  </body>
+</html>

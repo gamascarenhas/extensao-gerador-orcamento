@@ -1,0 +1,211 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", system-ui, sans-serif;
+  background: #f3f5f7;
+  color: #333;
+  padding: 20px;
+}
+
+/* BARRA DE AÇÕES */
+.action {
+  max-width: 900px;
+  margin: 0 auto 16px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+button {
+  font: inherit;
+  border: none;
+  cursor: pointer;
+}
+
+textarea,
+td input {
+  outline: none;
+}
+
+/* contorno só na navegação por teclado, não no clique */
+button:focus-visible {
+  outline: 2px solid #066e94;
+  outline-offset: 2px;
+}
+
+.action button,
+.btn {
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.action button,
+.btn-secondary {
+  background: #e3e8ec;
+  color: #066e94;
+}
+
+.action button:hover,
+.btn-secondary:hover {
+  background: #d6dde2;
+}
+
+.btn-primary {
+  background: #066e94;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: #055a79;
+}
+
+/* CONTEÚDO */
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+}
+
+h1 {
+  color: #066e94;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 24px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.section {
+  margin-bottom: 32px;
+}
+
+.field {
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  color: #666;
+  font-size: 13px;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+/* campos sem borda: fundo cinza claro; no foco, anel azul fino */
+textarea,
+td input {
+  width: 100%;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f3f5f7;
+  color: #333;
+  font: inherit;
+  font-size: 14px;
+}
+
+textarea:focus,
+td input:focus {
+  background: #eaf2f6;
+  box-shadow: 0 0 0 2px rgba(6, 110, 148, 0.35);
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* TABELA */
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th {
+  color: #666;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 8px;
+  text-align: center;
+  border-bottom: 1px solid #e6e9ec;
+}
+
+td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f0f2f4;
+  text-align: center;
+  font-size: 13px;
+}
+
+td img {
+  max-width: 50px;
+  height: auto;
+}
+
+td input {
+  max-width: 120px;
+  font-size: 13px;
+  text-align: center;
+}
+
+/* nome do acréscimo ocupa a coluna toda */
+td input.input-nome {
+  max-width: none;
+  text-align: left;
+}
+
+.btn-excluir {
+  background: none;
+  color: #c0392b;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.btn-excluir:hover {
+  background: #fbeaea;
+}
+
+.total-container {
+  margin-top: 12px;
+  text-align: right;
+  font-size: 14px;
+}
+
+.total-container span {
+  color: #066e94;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 20px;
+  }
+
+  th,
+  td {
+    padding: 8px 4px;
+  }
+
+  .actions {
+    flex-direction: column;
+  }
+}

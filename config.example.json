@@ -1,0 +1,10 @@
+{
+  "empresas": [
+    { "nomeCurto": "Empresa A", "razaoSocial": "Empresa A LTDA", "cnpj": "00.000.000/0001-00" },
+    { "nomeCurto": "Empresa B", "razaoSocial": "Empresa B LTDA", "cnpj": "00.000.000/0001-00" }
+  ],
+  "atendentes": [
+    { "nomeCurto": "Maria", "nomeCompleto": "Maria Silva" },
+    { "nomeCurto": "João", "nomeCompleto": "João Souza" }
+  ]
+}
